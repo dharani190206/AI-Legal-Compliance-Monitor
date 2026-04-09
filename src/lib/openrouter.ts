@@ -44,6 +44,10 @@ Content: ${content.substring(0, 3000)}
 
 export async function askChatbot(query: string, contextContext?: string) {
   try {
+    if (!process.env.OPENROUTER_API_KEY) {
+      return "System Error: Missing OpenRouter API Key in backend. Please add OPENROUTER_API_KEY in Vercel Environment Variables!";
+    }
+
     const res = await fetch("https://openrouter.ai/api/v1/chat/completions", {
       method: "POST",
       headers: {
@@ -60,10 +64,19 @@ export async function askChatbot(query: string, contextContext?: string) {
         ]
       })
     });
+
+    if (!res.ok) {
+      return `API Error: Received status ${res.status}. This usually means your OpenRouter API Key is invalid or rate-limited.`;
+    }
+
     const data = await res.json();
+    if (!data.choices || !data.choices[0]) {
+      return `Unexpected AI response: ${JSON.stringify(data).substring(0, 50)}`;
+    }
+
     return data.choices[0].message.content;
-  } catch (e) {
+  } catch (e: any) {
     console.error(e);
-    return "Error communicating with the AI.";
+    return "Error communicating with the AI: " + (e?.message || "Unknown error");
   }
 }
