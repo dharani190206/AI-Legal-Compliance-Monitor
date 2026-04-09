@@ -42,7 +42,7 @@ export default function Dashboard() {
         </button>
       </div>
 
-      <div className="summary-cards">
+      <div className="summary-cards animate-fade-in-up delay-100">
         <div className="card">
           <h3>Total Updates</h3>
           <p>19</p>
@@ -61,42 +61,44 @@ export default function Dashboard() {
         </div>
       </div>
 
-      <div style={{ display: 'flex', gap: '20px' }}>
-        <div className="card" style={{ flex: 1 }}>
+      <div style={{ display: 'flex', gap: '24px', flexWrap: 'wrap' }}>
+        <div className="card animate-fade-in-up delay-200" style={{ flex: '1 1 300px' }}>
           <h3>Risk Distribution</h3>
-          <div style={{ width: '200px', height: '200px', margin: '0 auto' }}>
-            <Pie data={chartData} />
+          <div style={{ width: '100%', maxWidth: '280px', margin: '20px auto' }}>
+            <Pie data={chartData} options={{ border: { width: 0 }, plugins: { legend: { position: 'bottom' } } }} />
           </div>
         </div>
 
-        <div className="card" style={{ flex: 2 }}>
+        <div className="card animate-fade-in-up delay-300" style={{ flex: '2 1 500px' }}>
           <h3>Recent Updates</h3>
-          <table className="table">
-            <thead>
-              <tr>
-                <th>Title</th>
-                <th>Category</th>
-                <th>Risk</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>RBI KYC Mandate 2026</td>
-                <td>Banking</td>
-                <td><span className="badge high">High</span></td>
-              </tr>
-              <tr>
-                <td>GST e-invoicing changes</td>
-                <td>Tax</td>
-                <td><span className="badge high">High</span></td>
-              </tr>
-              <tr>
-                <td>Data Protection Appoint DPO</td>
-                <td>IT</td>
-                <td><span className="badge medium">Medium</span></td>
-              </tr>
-            </tbody>
-          </table>
+          <div style={{ overflowX: 'auto' }}>
+            <table className="table">
+              <thead>
+                <tr>
+                  <th>Title</th>
+                  <th>Category</th>
+                  <th>Risk</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>RBI KYC Mandate 2026</td>
+                  <td>Banking</td>
+                  <td><span className="badge high">High</span></td>
+                </tr>
+                <tr>
+                  <td>GST e-invoicing changes</td>
+                  <td>Tax</td>
+                  <td><span className="badge high">High</span></td>
+                </tr>
+                <tr>
+                  <td>Data Protection Appoint DPO</td>
+                  <td>IT</td>
+                  <td><span className="badge medium">Medium</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </div>
       </div>
     </div>
